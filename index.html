@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sukkur Bazar — Seller App</title>
+<style>
+:root{--g:#075b3d;--g2:#0c6b49;--gold:#d9b333;--bg:#f5f8f6;--card:#fff;--text:#173c30;--muted:#718078;--line:#e2e9e5;--danger:#c83c3c;--shadow:0 8px 28px rgba(9,62,43,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}body{min-height:100vh}
+#splash{position:fixed;inset:0;background:linear-gradient(145deg,#075b3d,#0c6b49);z-index:100000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;transition:.35s}.splash-inner{width:min(390px,90%)}.brand-logo{width:105px;height:105px;border-radius:28px;background:#fff;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:var(--gold);box-shadow:0 15px 35px #003b27}.brand-logo span{color:var(--g);font-size:30px;margin-left:-12px;margin-top:42px}.splash-title{font-size:31px;font-weight:900;letter-spacing:1px}.splash-title em{color:var(--gold);font-style:normal}.splash-sub{font-size:15px;opacity:.9;margin-top:10px}.loader{width:170px;height:6px;background:#ffffff55;border-radius:20px;margin:34px auto 0;overflow:hidden}.loader i{display:block;width:35%;height:100%;background:var(--gold);animation:load 1.5s infinite}@keyframes load{to{transform:translateX(470%)}} 
+.auth{position:fixed;inset:0;z-index:90000;background:linear-gradient(145deg,#075b3d,#0c6b49);display:none;align-items:center;justify-content:center;padding:18px}.auth-card{width:min(430px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:26px;padding:24px;box-shadow:0 20px 60px #003b2755}.auth-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px;margin-bottom:20px}.mini-logo{width:48px;height:48px;border-radius:14px;background:#fff8dc;border:1px solid #ead58a;color:var(--gold);display:grid;place-items:center;font-size:30px;font-weight:900}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf4f0;border-radius:12px;padding:4px;margin-bottom:18px}.auth-tabs button{padding:11px;border-radius:9px;background:transparent;color:var(--muted);font-weight:800}.auth-tabs .on{background:#fff;color:var(--g);box-shadow:var(--shadow)}.form{display:grid;gap:10px}.form label{font-weight:800;font-size:14px}.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;color:var(--text);outline:none}.form textarea{min-height:90px;resize:vertical}.form input:focus,.form select:focus,.form textarea:focus{border-color:#8bb7a4}.primary{width:100%;padding:14px;border-radius:13px;background:var(--g);color:#fff;font-weight:900}.gold{background:var(--gold);color:#173c30}.outline{width:100%;padding:12px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--g);font-weight:800}.tiny{font-size:12px;color:var(--muted);text-align:center}.app{display:none;min-height:100vh}.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;padding:0 14px;gap:12px}.top-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;white-space:nowrap}.top-logo{width:40px;height:40px;border-radius:12px;background:#fff8dc;color:var(--gold);display:grid;place-items:center;font-size:25px}.top-logo small{color:var(--g);font-size:12px;margin-left:-8px;margin-top:20px}.top-search{flex:1;max-width:480px;margin:auto}.top-search input{width:100%;padding:11px 15px;border-radius:25px;border:1px solid var(--line);background:#f7faf8}.top-actions{display:flex;gap:7px}.icon-btn{width:42px;height:42px;border-radius:12px;background:#f2f6f3;color:var(--g);font-size:19px;position:relative}.badge{position:absolute;right:-2px;top:-4px;background:var(--danger);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:20px;display:grid;place-items:center}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1400px;margin:auto}.side{min-height:calc(100vh - 68px);background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:68px;height:calc(100vh - 68px)}.seller-card{background:#f5f8f6;border-radius:16px;padding:14px;margin-bottom:14px}.seller-name{font-weight:900}.seller-meta{font-size:12px;color:var(--muted);margin-top:4px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#52675e;text-align:left;padding:12px 13px;border-radius:11px;font-weight:800}.nav button:hover,.nav .active{background:#e9f3ee;color:var(--g)}.content{padding:20px;min-width:0}.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.page-title h1{font-size:27px;margin:0}.page-title p{margin:5px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.stat .ic{font-size:25px}.stat b{display:block;font-size:24px;margin-top:8px}.stat span{font-size:12px;color:var(--muted)}.section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:16px;box-shadow:var(--shadow)}.section h3{margin:0 0 13px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{background:#f3f7f5;border:1px solid var(--line);border-radius:13px;padding:15px 8px;color:var(--g);font-weight:900}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:720px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf5ef;color:var(--g);font-size:11px;font-weight:900}.pill.gold{background:#fff6d9;color:#8b7114}.pill.red{background:#ffe9e9;color:#a72d2d}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff}.product-pic{height:160px;background:#f8f3df;display:grid;place-items:center;font-size:60px}.product-body{padding:13px}.product-body h3{margin:0 0 6px;font-size:17px}.price{font-weight:900;font-size:20px;color:var(--g)}.muted{color:var(--muted);font-size:12px}.actions{display:flex;gap:7px;margin-top:10px}.actions button{flex:1;padding:10px;border-radius:10px;font-weight:800}.edit{background:#edf5f1;color:var(--g)}.delete{background:#fff0f0;color:var(--danger)}.mobile-nav{display:none}.modal-back{position:fixed;inset:0;background:#0008;z-index:80000;display:flex;align-items:center;justify-content:center;padding:14px}.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:23px;box-shadow:0 20px 60px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.modal-head h2{margin:0;font-size:20px}.modal-body{padding:18px}.close{width:40px;height:40px;border-radius:50%;background:#f0f4f2;color:#173c30;font-size:20px}.order-card{border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px}.order-top{display:flex;justify-content:space-between;gap:8px}.order-items{margin-top:10px;background:#f7faf8;border-radius:11px;padding:9px}.order-line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);gap:8px}.order-line:last-child{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--muted)}.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#173c30;color:#fff;padding:12px 17px;border-radius:25px;z-index:120000;display:none;font-weight:800;max-width:90%;text-align:center}.drawer{position:fixed;inset:0;background:#0007;z-index:85000;display:none}.drawer-panel{width:min(360px,88%);height:100%;background:#fff;padding:20px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.setting-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:10px}.switch{width:48px;height:27px;border-radius:20px;background:#ccd8d2;position:relative}.switch i{width:21px;height:21px;border-radius:50%;background:#fff;position:absolute;top:3px;left:4px;transition:.2s}.switch.on{background:var(--g)}.switch.on i{left:23px}.review{background:#f7faf8;padding:11px;border-radius:12px;margin-top:8px}.stars{color:#d5ad28}.hide{display:none!important}.img-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:10px}.img-preview{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7faf8;aspect-ratio:1}.img-preview img{width:100%;height:100%;object-fit:cover}.img-preview button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--danger);font-weight:900}.img-preview.main{outline:3px solid var(--gold)}.img-preview .main-tag{position:absolute;bottom:0;left:0;right:0;background:#173c30;color:#fff;font-size:10px;text-align:center;padding:3px}.profile-hero{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}.cover-photo{height:170px;background:#e9f3ee center/cover no-repeat;position:relative}.cover-photo.empty{background:linear-gradient(145deg,#075b3d,#0c6b49)}.profile-avatar{width:82px;height:82px;flex:0 0 82px;border-radius:18px;background:#fff;border:3px solid #fff;object-fit:cover;position:static;box-shadow:var(--shadow)}.profile-avatar.empty{display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--g);background:#fff8dc;border:2px solid #ead58a}.profile-brand{display:flex;align-items:center;gap:16px}.profile-brand-text{min-width:0}.profile-brand-text h2{margin:0;line-height:1.15}.profile-brand-text p{margin:7px 0 0}.profile-info{padding:58px 18px 18px}.shop-status{display:flex;align-items:center;gap:8px;padding:12px 0}.status-dot{width:11px;height:11px;border-radius:50%;background:#1a9b5a}.status-dot.closed{background:var(--danger)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:200px minmax(0,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.top{height:62px;padding:0 10px}.top-brand span{display:none}.top-search{display:none}.top-actions{margin-left:auto}.layout{display:block}.side{display:none}.content{padding:13px 11px 80px}.cards{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat b{font-size:19px}.page-title h1{font-size:23px}.quick{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-pic{height:125px;font-size:48px}.product-body{padding:10px}.product-body h3{font-size:14px}.price{font-size:17px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;height:65px;background:#fff;border-top:1px solid var(--line);z-index:70}.mobile-nav button{background:#fff;color:#687870;font-size:10px;font-weight:800}.mobile-nav button.active{color:var(--g)}.mobile-nav b{display:block;font-size:19px;margin-bottom:3px}.table{min-width:650px}.modal-back{padding:8px;align-items:flex-end}.modal{max-height:94vh;border-radius:22px 22px 0 0}.modal-body{padding:14px}.top-logo{width:38px;height:38px}.auth-card{padding:20px}.actions{flex-wrap:wrap}.actions button{min-width:120px}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-pic{height:105px}.cards{grid-template-columns:1fr 1fr}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="splash"><div class="splash-inner">
+  <div class="brand-logo">S<span>⌣</span></div>
+  <div class="splash-title">SUKKUR <em>BAZAR</em></div>
+  <div class="splash-sub">Seller App · Grow Your Business in Sukkur</div>
+  <div class="loader"><i></i></div>
+</div></div>
+
+<div id="auth" class="auth">
+ <div class="auth-card">
+  <div class="auth-logo"><div class="mini-logo">S</div><div>Sukkur <span style="color:var(--gold)">Bazar</span><div style="font-size:11px;color:var(--muted);font-weight:600">Seller App</div></div></div>
+  <div class="auth-tabs"><button id="loginTab" class="on" onclick="authMode('login')">Login</button><button id="signupTab" onclick="authMode('signup')">Create Seller Account</button></div>
+  <form id="authForm" class="form" onsubmit="submitAuth(event)"></form>
+  <div class="tiny" style="margin-top:13px">Simple account setup · No complicated verification at this stage</div>
+ </div>
+</div>
+
+<div id="app" class="app">
+ <header class="top">
+  <div class="top-brand"><div class="top-logo">S<small>⌣</small></div><span>Sukkur Bazar</span></div>
+  <div class="top-search"><input id="globalSearch" placeholder="Search products, orders..." oninput="globalSearch(this.value)"></div>
+  <div class="top-actions">
+   <button class="icon-btn" onclick="openNotifications()">🔔<i id="notiBadge" class="badge">2</i></button>
+   <button class="icon-btn" onclick="openMessages()">💬<i id="chatBadge" class="badge">1</i></button>
+   <button class="icon-btn" onclick="openMenu()">☰</button>
+  </div>
+ </header>
+ <div class="layout">
+  <aside class="side">
+   <div class="seller-card"><div style="font-size:28px">🏪</div><div class="seller-name" id="sideShop">My Store</div><div class="seller-meta" id="sidePhone"></div><div class="seller-meta" id="sideStatus"></div></div>
+   <nav class="nav">
+    <button data-page="dashboard" onclick="go('dashboard')">🏠 Dashboard</button>
+    <button data-page="products" onclick="go('products')">📦 Products</button>
+    <button data-page="orders" onclick="go('orders')">🛒 Orders</button>
+    <button data-page="inventory" onclick="go('inventory')">📊 Inventory</button>
+    <button data-page="earnings" onclick="go('earnings')">💰 Earnings</button>
+    <button data-page="delivery" onclick="go('delivery')">🚚 Delivery</button>
+    <button data-page="messages" onclick="go('messages')">💬 Customer Chat</button>
+    <button data-page="reviews" onclick="go('reviews')">⭐ Reviews</button>
+    <button data-page="shop" onclick="go('shop')">🏪 Shop Profile</button>
+    <button data-page="settings" onclick="go('settings')">⚙️ Settings</button>
+   </nav>
+  </aside>
+  <main id="root" class="content"></main>
+ </div>
+ <nav class="mobile-nav">
+  <button data-page="dashboard" onclick="go('dashboard')"><b>⌂</b>Home</button>
+  <button data-page="products" onclick="go('products')"><b>▣</b>Products</button>
+  <button data-page="orders" onclick="go('orders')"><b>🛒</b>Orders</button>
+  <button data-page="earnings" onclick="go('earnings')"><b>₨</b>Earnings</button>
+  <button data-page="settings" onclick="go('settings')"><b>☰</b>More</button>
+ </nav>
+</div>
+
+<div id="modalRoot"></div><div id="drawer" class="drawer" onclick="if(event.target.id==='drawer')closeDrawer()"><div class="drawer-panel"><div class="drawer-head"><h2>Menu</h2><button class="close" onclick="closeDrawer()">×</button></div><div id="drawerBody"></div></div></div><div id="toast" class="toast"></div>
+
+<script>
+const KEY='sukkur_bazar_seller_final_v1';
+const SUPABASE_URL='https://xltyakylnntzlxhcggil.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_obLweb6F_j_8Q_tpTjWZpQ_PJG3Tt1I';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let supabaseUser=null;
+let dbLoading=false;
+
+function userNameFromAuth(u){
+ const m=u?.user_metadata||{};
+ return m.full_name||m.name||u?.email?.split('@')[0]||'Seller';
+}
+function applyAuthUser(u){
+ supabaseUser=u||null;
+ if(!u){state.user=null;return;}
+ const name=userNameFromAuth(u), email=(u.email||'').toLowerCase();
+ state.user={id:u.id,name,email,phone:state.user?.phone||''};
+ state.profile={...state.profile,name:state.profile?.name||name,email:state.profile?.email||email,phone:state.profile?.phone||'',address:state.profile?.address||'',photo:state.profile?.photo||mPhoto(u)};
+}
+function mPhoto(u){return u?.user_metadata?.avatar_url||u?.user_metadata?.picture||''}
+async function ensureProfileAndSeller(){
+ if(!supabaseUser)return;
+ const u=supabaseUser;
+ const name=userNameFromAuth(u), email=(u.email||'').toLowerCase();
+ await sb.from('profiles').upsert({id:u.id,full_name:name,email,avatar_url:mPhoto(u)},{onConflict:'id'});
+ await sb.from('seller_profiles').upsert({user_id:u.id,name,phone:state.profile?.phone||''},{onConflict:'user_id'});
+ const {data:shop}=await sb.from('shops').select('*').eq('seller_id',u.id).maybeSingle();
+ if(shop){
+   state.shop={...state.shop,id:shop.id,name:shop.name||state.shop.name,phone:shop.phone||'',category:shop.category||'',description:shop.description||'',address:shop.address||'',delivery_type:shop.delivery_type||'admin',status:shop.status||'pending',logoImage:shop.logo_url||'',coverImage:shop.cover_url||''};
+ }
+}
+async function loadSellerData(){
+ if(!supabaseUser||dbLoading)return;
+ dbLoading=true;
+ try{
+   await ensureProfileAndSeller();
+   const {data:shop}=await sb.from('shops').select('*').eq('seller_id',supabaseUser.id).maybeSingle();
+   if(shop) state.shop={...state.shop,id:shop.id,name:shop.name||state.shop.name,phone:shop.phone||'',category:shop.category||'',description:shop.description||'',address:shop.address||'',delivery:shop.delivery_type||'admin',status:shop.status||'pending',logoImage:shop.logo_url||'',coverImage:shop.cover_url||''};
+   if(shop){
+     const {data:products}=await sb.from('products').select('*,categories(name)').eq('shop_id',shop.id).order('created_at',{ascending:false});
+     state.products=(products||[]).map(p=>({id:p.id,name:p.name,category:p.categories?.name||'Other',price:Number(p.price||0),oldPrice:Number(p.old_price||0),stock:Number(p.stock||0),sold:Number(p.sold||0),emoji:p.emoji||'📦',status:p.status==='Inactive'?(Number(p.stock||0)<=0?'Out of Stock':'Draft'):(p.status||'Active'),sku:p.sku||'',desc:p.description||'',images:p.main_image_url?[p.main_image_url]:[]}));
+     const {data:items}=await sb.from('order_items').select('*,orders(*)').eq('seller_id',supabaseUser.id).order('created_at',{ascending:false});
+     const map=new Map();
+     (items||[]).forEach(i=>{const o=i.orders;if(!o)return; if(!map.has(o.id))map.set(o.id,{id:o.order_number||o.id,date:new Date(o.created_at).toLocaleString('en-PK'),customer:o.customer_name||'Customer',phone:o.customer_phone||'',address:o.delivery_address||'',items:[],total:Number(o.total||0),payment:o.payment||'Cash on Delivery',delivery:o.delivery||'Sukkur Bazar Delivery',status:o.status||'New'}); map.get(o.id).items.push({pid:i.product_id,name:i.product_name,qty:Number(i.quantity||1),price:Number(i.price||0)});});
+     state.orders=[...map.values()];
+   } else {
+     // New seller: keep an empty real database state instead of demo records.
+     state.products=[]; state.orders=[];
+   }
+   saveLocalOnly();
+ }catch(e){console.error('Seller DB load failed',e);toast('Database sync failed. Please try again.',true)}
+ finally{dbLoading=false;}
+}
+function saveLocalOnly(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+async function saveProfileToDb(){
+ if(!supabaseUser)return;
+ await sb.from('profiles').update({full_name:state.profile.name,email:state.profile.email,phone:state.profile.phone,avatar_url:state.profile.photo||null}).eq('id',supabaseUser.id);
+ await sb.from('seller_profiles').upsert({user_id:supabaseUser.id,name:state.profile.name,phone:state.profile.phone,address:state.profile.address,profile_photo_url:state.profile.photo||null},{onConflict:'user_id'});
+}
+async function saveShopToDb(){
+ if(!supabaseUser)return;
+ const payload={seller_id:supabaseUser.id,name:state.shop.name||'My Store',category:state.shop.category||null,description:state.shop.description||null,phone:state.shop.phone||null,address:state.shop.address||null,delivery_type:state.shop.delivery||'admin',logo_url:state.shop.logoImage||null,cover_url:state.shop.coverImage||null};
+ if(state.shop.id){await sb.from('shops').update(payload).eq('id',state.shop.id).eq('seller_id',supabaseUser.id)}
+ else {const {data}=await sb.from('shops').insert(payload).select().single();if(data)state.shop.id=data.id}
+}
+async function signInWithEmail(){
+ const email=document.getElementById('aEmail').value.trim().toLowerCase(),pass=document.getElementById('aPass').value;
+ if(!email||!pass)return toast('Please enter email and password',true);
+ const {error}=await sb.auth.signInWithPassword({email,password:pass});
+ if(error)return toast(error.message,true);
+}
+async function signUpWithEmail(){
+ const email=document.getElementById('aEmail').value.trim().toLowerCase(),pass=document.getElementById('aPass').value,name=document.getElementById('aName').value.trim(),shop=document.getElementById('aShop').value.trim(),category=document.getElementById('aCat').value;
+ if(!email||!pass||!name||!shop)return toast('Please complete all fields',true);
+ const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name,name,shop_name:shop,shop_category:category}}});
+ if(error)return toast(error.message,true);
+ if(data.session){applyAuthUser(data.user);state.shop.name=shop;state.shop.category=category;await ensureProfileAndSeller();await saveShopToDb();saveLocalOnly();document.getElementById('auth').style.display='none';showApp();toast('Seller account created ✓')}
+ else toast('Account created. Check your email to confirm login.');
+}
+async function googleAuth(){
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
+ if(error)toast(error.message,true);
+}
+async function handleSignedIn(u){
+ applyAuthUser(u);load();applyAuthUser(u);await loadSellerData();document.getElementById('auth').style.display='none';showApp();toast('Welcome to Sukkur Bazar Seller ✓');
+}
+
+const defaultProducts=[
+ {id:1,name:'Premium Basmati Rice 5kg',category:'Grocery',price:1450,oldPrice:1650,stock:25,sold:12,emoji:'🍚',status:'Active',sku:'SB-RICE-001',desc:'Premium quality basmati rice.'},
+ {id:2,name:'Face Wash & Skincare Combo',category:'Cosmetics',price:1199,oldPrice:1399,stock:18,sold:8,emoji:'🧴',status:'Active',sku:'SB-COS-002',desc:'Daily skincare combo.'},
+ {id:3,name:'Long Lasting Perfume',category:'Cosmetics',price:899,oldPrice:999,stock:9,sold:15,emoji:'🌸',status:'Active',sku:'SB-PER-003',desc:'Long lasting fragrance.'},
+ {id:4,name:'Cooking Oil 5 Litre',category:'Grocery',price:2850,oldPrice:2990,stock:30,sold:22,emoji:'🫗',status:'Active',sku:'SB-OIL-004',desc:'Quality cooking oil.'},
+ {id:5,name:'Men Cotton Shalwar Kameez',category:'Fashion',price:3200,oldPrice:3600,stock:7,sold:5,emoji:'👕',status:'Active',sku:'SB-FAS-005',desc:'Comfortable local wear.'},
+ {id:6,name:'Bluetooth Earbuds',category:'Electronics',price:1750,oldPrice:1999,stock:14,sold:11,emoji:'🎧',status:'Active',sku:'SB-ELE-006',desc:'Wireless earbuds.'}
+];
+const defaultOrders=[
+ {id:'SB-05166839',date:'22/08/2026, 5:40 pm',customer:'Ali',phone:'03324423708',address:'Sukkur, Sindh',items:[{pid:1,name:'Premium Basmati Rice 5kg',qty:1,price:1450}],total:1600,payment:'Cash on Delivery',delivery:'Sukkur Bazar Delivery',status:'New'},
+ {id:'SB-05166810',date:'22/08/2026, 4:15 pm',customer:'Ahmed',phone:'03001234567',address:'Military Road, Sukkur',items:[{pid:3,name:'Long Lasting Perfume',qty:2,price:899}],total:1948,payment:'JazzCash',delivery:'Seller Delivery',status:'Processing'}
+];
+let state={
+ user:null,shop:{name:'Al-Madina Store',phone:'03324423708',category:'Grocery & General Store',description:'Your trusted local Sukkur store.',address:'Sukkur, Sindh',delivery:'admin',logo:'🏪'},
+ products:JSON.parse(JSON.stringify(defaultProducts)),orders:JSON.parse(JSON.stringify(defaultOrders)),
+ messages:[{from:'customer',name:'Ali',text:'Is rice available today?',time:'5:31 PM',unread:true}],
+ notifications:[{title:'New order received',text:'Order SB-05166839 is waiting for action.',time:'Just now',read:false},{title:'Welcome to Sukkur Bazar',text:'Complete your shop profile to get started.',time:'Today',read:false}],
+ settings:{notifications:true,orderUpdates:true,chatNotifications:true,language:'English'},profile:{name:'',email:'',phone:'',address:'',photo:''},shopOpen:true,page:'dashboard',auth:'login'
+};
+function load(){try{const x=localStorage.getItem(KEY);if(x)state={...state,...JSON.parse(x)};state.profile={name:state.profile?.name||state.user?.name||'',email:state.profile?.email||state.user?.email||'',phone:state.profile?.phone||state.user?.phone||'',address:state.profile?.address||'',photo:state.profile?.photo||''};state.shopOpen=state.shopOpen!==false;}catch(e){}}
+function save(){saveLocalOnly()}
+function esc(x){return String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function money(x){return 'Rs. '+Number(x||0).toLocaleString('en-PK')}
+function toast(t,bad=false){const e=document.getElementById('toast');e.textContent=t;e.style.background=bad?'#9f3030':'#173c30';e.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>e.style.display='none',2300)}
+function authMode(m){state.auth=m;document.getElementById('loginTab').classList.toggle('on',m==='login');document.getElementById('signupTab').classList.toggle('on',m==='signup');renderAuth()}
+function renderAuth(){
+ const f=document.getElementById('authForm');
+ if(state.auth==='login')f.innerHTML=`<label>Email</label><input id="aEmail" type="email" placeholder="you@example.com" required><label>Password</label><input id="aPass" type="password" placeholder="Enter password" required><button class="primary">Login to Seller Account</button><div class="auth-sep">OR</div><button type="button" class="google-btn" onclick="googleAuth()">Continue with Google</button>`;
+ else f.innerHTML=`<label>Your Name</label><input id="aName" required placeholder="Full name"><label>Email</label><input id="aEmail" type="email" required placeholder="you@example.com"><label>Password</label><input id="aPass" type="password" required placeholder="Create password"><label>Shop Name</label><input id="aShop" required placeholder="Your shop name"><label>Shop Category</label><select id="aCat"><option>Grocery</option><option>Cosmetics</option><option>Fashion</option><option>Electronics</option><option>Medicine</option><option>General Store</option><option>Other</option></select><button class="primary">Create Seller Account</button><div class="auth-sep">OR</div><button type="button" class="google-btn" onclick="googleAuth()">Sign up with Google</button>`;
+}
+async function submitAuth(e){
+ e.preventDefault();
+ if(state.auth==='signup') await signUpWithEmail();
+ else await signInWithEmail();
+}
+async function start(){
+ load();renderAuth();
+ const {data:{session}}=await sb.auth.getSession();
+ if(session?.user){await handleSignedIn(session.user);document.getElementById('splash').style.display='none';return;}
+ sb.auth.onAuthStateChange(async(event,session)=>{
+   if(session?.user && (event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED')){
+     setTimeout(()=>handleSignedIn(session.user),0);
+   }
+   if(event==='SIGNED_OUT'){supabaseUser=null;state.user=null;saveLocalOnly();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';renderAuth();}
+ });
+ setTimeout(()=>{document.getElementById('splash').style.display='none';document.getElementById('auth').style.display='flex'},1800);
+}
+function showApp(){document.getElementById('app').style.display='block';updateShopHeader();go(state.page||'dashboard',false)}
+function updateShopHeader(){document.getElementById('sideShop').textContent=state.shop.name;document.getElementById('sidePhone').textContent=state.shop.phone;const z=document.getElementById('sideStatus');if(z)z.textContent=state.shopOpen?'🟢 Shop Open':'🔴 Shop Closed'}
+const pageStack=[];
+function goBackSeller(){if(pageStack.length){go(pageStack.pop(),false);return;}go('dashboard',false)}
+function pageHead(title,sub,button=''){
+ const back=state.page!=='dashboard'?`<button class="outline" style="width:auto;padding:10px 13px;margin-right:8px" onclick="goBackSeller()">← Back</button>`:'';
+ return `<div class="page-title"><div><h1>${title}</h1><p>${sub||''}</p></div><div style="display:flex;align-items:center">${back}${button}</div></div>`
+}
+function go(page,push=true){if(push&&state.page&&state.page!==page)pageStack.push(state.page);state.page=page;if(push)save();document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const r=document.getElementById('root');const fn={dashboard:dashboard,products:productsPage,orders:ordersPage,inventory:inventoryPage,earnings:earningsPage,delivery:deliveryPage,messages:messagesPage,reviews:reviewsPage,shop:shopPage,settings:settingsPage,profile:profilePage};r.innerHTML=(fn[page]||dashboard)();if(page==='dashboard')renderDashboardChart();window.scrollTo({top:0,behavior:'smooth'})}
+function dashboard(){const active=state.products.filter(p=>p.status==='Active').length,newO=state.orders.filter(o=>o.status==='New').length,revenue=state.orders.reduce((a,o)=>a+(o.total||0),0),stock=state.products.reduce((a,p)=>a+(p.stock||0),0);return pageHead('Seller Dashboard',`Assalam-o-Alaikum, ${esc(state.user?.name||'Seller')}`,`<button class="primary" style="width:auto;padding:11px 16px" onclick="openProduct()">＋ Add Product</button>`)+`<div class="cards"><div class="stat"><div class="ic">💰</div><b>${money(revenue)}</b><span>Total Sales</span></div><div class="stat"><div class="ic">🛒</div><b>${state.orders.length}</b><span>Total Orders</span></div><div class="stat"><div class="ic">⏳</div><b>${newO}</b><span>New Orders</span></div><div class="stat"><div class="ic">📦</div><b>${stock}</b><span>Total Stock Units</span></div></div>
+<div class="section"><h3>Quick Actions</h3><div class="quick"><button onclick="openProduct()">➕<br>Add Product</button><button onclick="go('orders')">🛒<br>View Orders</button><button onclick="go('inventory')">📊<br>Inventory</button><button onclick="go('shop')">🏪<br>Shop Profile</button><button onclick="toggleShopOpen()">${state.shopOpen?'🔴<br>Close Shop':'🟢<br>Open Shop'}</button></div></div>
+<div class="section"><h3>Recent Orders</h3>${state.orders.slice(0,4).map(orderRow).join('')||'<div class="empty">No orders yet.</div>'}</div>
+<div class="section"><h3>Low Stock</h3>${state.products.filter(p=>p.stock<=10).map(p=>`<div class="order-line"><span>📦 ${esc(p.name)}</span><b style="color:${p.stock<=5?'var(--danger)':'var(--g)'}">${p.stock} left</b></div>`).join('')||'<div class="empty">All products have healthy stock.</div>'}</div>`}
+function renderDashboardChart(){}
+function orderRow(o){return `<div class="order-card"><div class="order-top"><div><b>${esc(o.id)}</b><div class="muted">${esc(o.customer)} · ${esc(o.phone)}</div></div><span class="pill ${o.status==='New'?'gold':''}">${esc(o.status)}</span></div><div class="muted" style="margin-top:7px">${esc(o.date)} · ${money(o.total)}</div><button class="outline" style="margin-top:9px" onclick="openOrder('${o.id}')">View Order</button></div>`}
+function productsPage(){return pageHead('Products',`${state.products.length} products in your shop`, `<button class="primary" style="width:auto;padding:11px 16px" onclick="openProduct()">＋ Add Product</button>`)+`<div class="section"><div class="row" style="display:flex;gap:8px;margin-bottom:13px"><input id="productFilter" oninput="filterProducts(this.value)" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:12px" placeholder="Search your products..."><select id="productCategoryFilter" onchange="filterProducts()" style="border:1px solid var(--line);border-radius:12px;padding:12px"><option value="">All Categories</option>${[...new Set(state.products.map(p=>p.category))].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div id="productGrid" class="product-grid">${state.products.map(productCard).join('')}</div></div>`}
+function productCard(p){const pid=JSON.stringify(String(p.id));return `<div class="product"><div class="product-pic">${p.images?.length?`<img src="${esc(p.images[0])}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">`:esc(p.emoji||'📦')}</div><div class="product-body"><div class="muted">${esc(p.category)} · SKU ${esc(p.sku)}</div><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><div class="muted">Stock: <b>${p.stock}</b> · Sold: ${p.sold}</div><div style="margin-top:7px"><span class="pill ${p.status!=='Active'?'red':''}">${esc(p.status)}</span></div><div class="actions"><button class="edit" onclick='openProduct(${pid})'>Edit</button><button class="delete" onclick='deleteProduct(${pid})'>Delete</button></div></div></div>`}
+function filterProducts(q){const text=(q!==undefined?q:(document.getElementById('productFilter')?.value||'')).toLowerCase();const cat=document.getElementById('productCategoryFilter')?.value||'';const grid=document.getElementById('productGrid');if(!grid)return;grid.innerHTML=state.products.filter(p=>(!text||p.name.toLowerCase().includes(text)||p.category.toLowerCase().includes(text)||p.status.toLowerCase().includes(text))&&(!cat||p.category===cat)).map(productCard).join('')||'<div class="empty">No products found.</div>'}
+let productImageDraft=[];
+let productImageFiles=[];
+function openProduct(id=null){const p=id?state.products.find(x=>String(x.id)===String(id)):null;if(id&&!p)return toast('Product not found',true);const product=p||{name:'',category:'Grocery',price:'',oldPrice:'',stock:'',emoji:'📦',sku:'SB-'+Date.now().toString().slice(-5),desc:'',status:'Active',images:[]};productImageDraft=[...(product.images||[])];productImageFiles=[];const sid=id?JSON.stringify(String(id)):'0';modal(id?'Edit Product':'Add Product',`<form class="form" onsubmit='saveProduct(event,${sid})'><label>Product Name</label><input id="pName" value="${esc(product.name)}" required><label>Category</label><select id="pCat">${['Grocery','Cosmetics','Medicine','Fashion','Electronics','Home & Living','Baby Products','Other'].map(x=>`<option ${product.category===x?'selected':''}>${x}</option>`).join('')}</select><label>Price (Rs.)</label><input id="pPrice" type="number" min="0" value="${product.price}" required><label>Old Price (optional)</label><input id="pOld" type="number" min="0" value="${product.oldPrice||''}"><label>Stock Quantity</label><input id="pStock" type="number" min="0" value="${product.stock}" required><label>Product Photos</label><input id="pImages" type="file" accept="image/*" multiple onchange="addProductImages(this.files)"><div class="muted">Select one or multiple photos directly from your gallery.</div><div id="productImagePreview" class="img-preview-grid"></div><label>SKU</label><input id="pSku" value="${esc(product.sku||'')}"><label>Description</label><textarea id="pDesc">${esc(product.desc||'')}</textarea><label>Status</label><select id="pStatus"><option ${product.status==='Active'?'selected':''}>Active</option><option ${product.status==='Draft'?'selected':''}>Draft</option><option ${product.status==='Out of Stock'?'selected':''}>Out of Stock</option></select><button class="primary">${id?'Save Changes':'Add Product'}</button></form>`);renderProductImagePreview()}
+function addProductImages(files){[...files].forEach(f=>{if(!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=e=>{f.__previewSrc=e.target.result;productImageFiles.push(f);productImageDraft.push(e.target.result);renderProductImagePreview()};r.readAsDataURL(f)})}
+function renderProductImagePreview(){const e=document.getElementById('productImagePreview');if(!e)return;e.innerHTML=productImageDraft.map((src,i)=>`<div class="img-preview ${i===0?'main':''}"><img src="${src}"><button type="button" onclick="removeProductImage(${i})">×</button>${i===0?'<div class="main-tag">MAIN PHOTO</div>':''}</div>`).join('')||'<div class="muted">No photos selected yet.</div>'}
+function removeProductImage(i){const src=productImageDraft[i];productImageDraft.splice(i,1);const fileIndex=productImageFiles.findIndex(f=>f.__previewSrc===src);if(fileIndex>=0)productImageFiles.splice(fileIndex,1);renderProductImagePreview()}
+async function uploadProductImages(productId){if(!supabaseUser||!productId||!productImageFiles.length)return [];const urls=[];for(const file of productImageFiles){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=`${supabaseUser.id}/${productId}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;const {error}=await sb.storage.from('product-images').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(error){console.error('Product image upload failed',error);throw new Error('Product image upload failed: '+error.message)}const {data}=sb.storage.from('product-images').getPublicUrl(path);if(data?.publicUrl)urls.push(data.publicUrl)}return urls}
+async function categoryIdByName(name){const {data}=await sb.from('categories').select('id').eq('name',name).maybeSingle();return data?.id||null}
+async function saveProduct(e,id){
+ e.preventDefault();
+ if(!supabaseUser)return toast('Please login first',true);
+ const existing=id?state.products.find(x=>String(x.id)===String(id)):null;
+ if(id&&!existing)return toast('Product not found',true);
+ const p={id:id||null,name:document.getElementById('pName').value.trim(),category:document.getElementById('pCat').value,price:Number(document.getElementById('pPrice').value),oldPrice:Number(document.getElementById('pOld').value)||0,stock:Number(document.getElementById('pStock').value),emoji:'📦',images:[...productImageDraft],sku:document.getElementById('pSku').value.trim(),desc:document.getElementById('pDesc').value.trim(),status:document.getElementById('pStatus').value,sold:existing?.sold||0};
+ if(p.stock===0)p.status='Out of Stock';
+ if(!state.shop.id){await saveShopToDb();if(!state.shop.id)return toast('Could not create shop',true)}
+ const category_id=await categoryIdByName(p.category);
+ let imageUrls=p.images.filter(x=>typeof x==='string'&&/^https?:\/\//i.test(x));
+ const payloadBase={shop_id:state.shop.id,seller_id:supabaseUser.id,category_id,name:p.name,description:p.desc,sku:p.sku||null,price:p.price,old_price:p.oldPrice||null,stock:p.stock,sold:p.sold,status:p.status==='Draft'?'Inactive':(p.status==='Out of Stock'?'Inactive':'Active'),emoji:p.emoji};
+ let error,data;
+ if(id){const r=await sb.from('products').update(payloadBase).eq('id',id).eq('seller_id',supabaseUser.id).select().single();error=r.error;data=r.data||{id};}
+ else {const r=await sb.from('products').insert(payloadBase).select().single();error=r.error;data=r.data}
+ if(error)return toast(error.message,true);
+ const productId=data?.id||id;
+ let uploaded=[];
+ try{uploaded=await uploadProductImages(productId)}catch(err){if(!id)await sb.from('products').delete().eq('id',productId).eq('seller_id',supabaseUser.id);return toast(err.message,true)}
+ imageUrls=[...imageUrls,...uploaded];
+ const main_image_url=imageUrls[0]||null;
+ const imageUpdate=await sb.from('products').update({main_image_url}).eq('id',productId).eq('seller_id',supabaseUser.id);
+ if(imageUpdate.error)return toast(imageUpdate.error.message,true);
+ const saved={...p,id:productId,images:imageUrls};
+ if(id)state.products=state.products.map(x=>String(x.id)===String(id)?saved:x);else state.products.unshift(saved);
+ save();closeModal();go('products');toast(id?'Product updated ✓':'Product added ✓');
+}
+async function deleteProduct(id){const productId=String(id);if(!confirm('Delete this product?'))return;if(supabaseUser){const {error}=await sb.from('products').delete().eq('id',productId).eq('seller_id',supabaseUser.id);if(error)return toast(error.message,true)}state.products=state.products.filter(p=>String(p.id)!==productId);save();go('products');toast('Product deleted ✓')}
+function ordersPage(){return pageHead('Orders','Manage incoming customer orders')+`<div class="section"><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="outline" onclick="go('orders')">All (${state.orders.length})</button><button class="outline" onclick="showOrderStatus('New')">New (${state.orders.filter(o=>o.status==='New').length})</button><button class="outline" onclick="showOrderStatus('Processing')">Processing</button><button class="outline" onclick="showOrderStatus('Delivered')">Delivered</button></div><div id="ordersList">${state.orders.map(orderRow).join('')||'<div class="empty">No orders yet.</div>'}</div></div>`}
+function showOrderStatus(status){const list=document.getElementById('ordersList');if(list)list.innerHTML=state.orders.filter(o=>o.status===status).map(orderRow).join('')||'<div class="empty">No matching orders.</div>'}
+function openOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return;modal('Order Details',`<div class="order-card"><div class="order-top"><b>${esc(o.id)}</b><span class="pill">${esc(o.status)}</span></div><div class="section" style="box-shadow:none;margin-top:12px"><h3>Customer Details</h3><div class="order-line"><b>Name</b><span>${esc(o.customer)}</span></div><div class="order-line"><b>Mobile</b><span>${esc(o.phone)}</span></div><div class="order-line"><b>Complete Address</b><span style="text-align:right;max-width:60%">${esc(o.address)}</span></div></div><div class="section" style="box-shadow:none"><h3>Products</h3><div class="order-items">${o.items.map(i=>`<div class="order-line"><span>${esc(i.name)} × ${i.qty}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}</div><div class="order-line" style="font-size:17px"><b>Customer Total</b><b>${money(o.total)}</b></div></div><div class="section" style="box-shadow:none"><div class="order-line"><b>Payment</b><span>${esc(o.payment)}</span></div><div class="order-line"><b>Delivery</b><span>${esc(o.delivery)}</span></div></div><div class="form"><label>Update Order Status</label><select id="orderStatus"><option>New</option><option>Processing</option><option>Ready</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select><button class="primary" onclick="updateOrder('${o.id}')">Save Order Status</button></div></div>`)}
+function updateOrder(id){const o=state.orders.find(x=>x.id===id);o.status=document.getElementById('orderStatus').value;state.notifications.unshift({title:'Order updated',text:`${id} is now ${o.status}.`,time:'Just now',read:false});save();closeModal();go('orders');toast('Order status updated ✓')}
+function inventoryPage(){const total=state.products.reduce((a,p)=>a+p.stock,0),low=state.products.filter(p=>p.stock<=10).length;return pageHead('Inventory','Keep your stock updated')+`<div class="cards"><div class="stat"><div class="ic">📦</div><b>${total}</b><span>Total Units</span></div><div class="stat"><div class="ic">⚠️</div><b>${low}</b><span>Low Stock</span></div><div class="stat"><div class="ic">🚫</div><b>${state.products.filter(p=>p.stock===0).length}</b><span>Out of Stock</span></div><div class="stat"><div class="ic">✓</div><b>${state.products.filter(p=>p.stock>10).length}</b><span>Healthy Stock</span></div></div><div class="section"><div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Status</th><th>Quick Update</th></tr></thead><tbody>${state.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.category)}</div></td><td>${esc(p.sku)}</td><td><b>${p.stock}</b></td><td><span class="pill ${p.stock<=10?'gold':''}">${p.stock===0?'Out of Stock':p.stock<=10?'Low Stock':'In Stock'}</span></td><td><button class="outline" style="width:auto;padding:7px 10px" onclick="quickStock(${p.id})">Update</button></td></tr>`).join('')}</tbody></table></div></div>`}
+function quickStock(id){const p=state.products.find(x=>x.id===id);const v=prompt('Enter new stock quantity',p.stock);if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<0)return toast('Invalid quantity',true);p.stock=Math.floor(n);p.status=p.stock===0?'Out of Stock':'Active';save();go('inventory');toast('Stock updated ✓')}
+function earningsPage(){const gross=state.orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+o.total,0),delivered=state.orders.filter(o=>o.status==='Delivered').reduce((a,o)=>a+o.total,0),pending=state.orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)).reduce((a,o)=>a+o.total,0);return pageHead('Earnings & Payments','Your sales and payment summary')+`<div class="cards"><div class="stat"><div class="ic">💰</div><b>${money(gross)}</b><span>Total Sales</span></div><div class="stat"><div class="ic">✓</div><b>${money(delivered)}</b><span>Delivered Sales</span></div><div class="stat"><div class="ic">⏳</div><b>${money(pending)}</b><span>Pending Sales</span></div><div class="stat"><div class="ic">🏦</div><b>Sukkur Bazar</b><span>Payment Receiver</span></div></div><div class="section"><h3>Payment Policy</h3><p class="muted">Customer payments are collected by Sukkur Bazar through the selected payment method. Seller payouts are handled separately by the platform/admin. You do not collect customer payment directly.</p></div><div class="section"><h3>Recent Sales</h3>${state.orders.map(o=>`<div class="order-line"><span>${esc(o.id)} · ${esc(o.customer)}</span><b>${money(o.total)}</b></div>`).join('')}</div>`}
+function deliveryPage(){return pageHead('Delivery','Choose who will deliver your orders')+`<div class="section"><h3>My Delivery Preference</h3><div class="form"><label>Default Delivery</label><select id="deliverySelect" onchange="saveDelivery(this.value)"><option value="admin" ${state.shop.delivery==='admin'?'selected':''}>Sukkur Bazar / Admin Delivery</option><option value="seller" ${state.shop.delivery==='seller'?'selected':''}>Seller Delivery</option></select><p class="muted">You can decide whether Sukkur Bazar handles delivery or your shop delivers. Customer does not pay the seller directly for delivery.</p></div></div><div class="section"><h3>Order Delivery Status</h3>${state.orders.map(o=>`<div class="order-line"><span><b>${esc(o.id)}</b><small class="muted" style="display:block">${esc(o.delivery)}</small></span><span class="pill">${esc(o.status)}</span></div>`).join('')}</div>`}
+function saveDelivery(v){state.shop.delivery=v;save();toast('Delivery preference saved ✓')}
+function messagesPage(){return pageHead('Customer Chat','Answer customer questions before and after purchase')+`<div class="section">${state.messages.map((m,i)=>`<div class="order-card"><div class="order-top"><b>💬 ${esc(m.name)}</b><span class="muted">${esc(m.time)}</span></div><p>${esc(m.text)}</p><button class="outline" onclick="openChat(${i})">Open Chat</button></div>`).join('')||'<div class="empty">No customer messages.</div>'}</div>`}
+function openChat(i){const m=state.messages[i];modal(`Chat — ${esc(m.name)}`,`<div id="chatArea" style="background:#f5f8f6;border-radius:14px;padding:12px;min-height:230px"><div style="background:#fff;border-radius:11px;padding:10px;margin-bottom:8px"><b>${esc(m.name)}</b><br>${esc(m.text)}</div></div><div style="display:flex;gap:8px;margin-top:10px"><input id="chatText" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:12px" placeholder="Write a reply"><button class="primary" style="width:auto" onclick="sendSellerChat()">Send</button></div>`)}
+function sendSellerChat(){const x=document.getElementById('chatText'),a=document.getElementById('chatArea');if(!x.value.trim())return;a.innerHTML+=`<div style="background:#0c6b49;color:#fff;border-radius:11px;padding:10px;margin:8px 0 0 auto;max-width:85%">${esc(x.value)}</div>`;x.value='';toast('Message sent ✓')}
+function openMessages(){go('messages')}
+function reviewsPage(){return pageHead('Reviews & Ratings','See customer feedback for your shop and products')+`<div class="cards"><div class="stat"><div class="ic">⭐</div><b>4.8</b><span>Shop Rating</span></div><div class="stat"><div class="ic">💬</div><b>128</b><span>Total Reviews</span></div></div><div class="section"><h3>Customer Reviews</h3><div class="review"><div class="stars">★★★★★</div><b>Great quality</b><p class="muted">Rice quality was very good and delivery was on time.</p></div><div class="review"><div class="stars">★★★★☆</div><b>Good product</b><p class="muted">Product matched the description.</p></div></div>`}
+let profilePhotoDraft='',shopLogoDraft='',shopCoverDraft='';
+function readImage(file,cb){if(!file||!file.type.startsWith('image/'))return;const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(file)}
+function profilePage(){const p=state.profile||{};profilePhotoDraft=p.photo||'';return pageHead('My Profile','Manage your personal seller information',`<button class="primary" style="width:auto;padding:11px 16px" onclick="saveProfile()">Save Profile</button>`)+`<div class="profile-hero"><div class="cover-photo empty"></div><div class="profile-info"><div class="profile-brand"><div class="profile-avatar ${profilePhotoDraft?'':'empty'}">${profilePhotoDraft?`<img src="${profilePhotoDraft}" style="width:100%;height:100%;object-fit:cover">`:'👤'}</div><div class="profile-brand-text"><h2>${esc(p.name||state.user?.name||'Seller')}</h2><p class="muted">Seller Account</p></div></div></div></div><div class="section"><div class="form"><label>Profile Picture</label><input type="file" accept="image/*" onchange="readImage(this.files[0],x=>{profilePhotoDraft=x;go('profile',false)})"><label>Full Name</label><input id="profileName" value="${esc(p.name||state.user?.name||'')}"><label>Email</label><input id="profileEmail" value="${esc(p.email||state.user?.email||'')}"><label>Mobile Number</label><input id="profilePhone" value="${esc(p.phone||state.user?.phone||'')}"><label>Complete Address</label><textarea id="profileAddress">${esc(p.address||'')}</textarea></div></div>`}
+async function saveProfile(){state.profile={name:document.getElementById('profileName').value.trim(),email:document.getElementById('profileEmail')?.value.trim()||state.profile.email||'',phone:document.getElementById('profilePhone').value.trim(),address:document.getElementById('profileAddress').value.trim(),photo:profilePhotoDraft};if(state.user){state.user.name=state.profile.name||state.user.name;state.user.phone=state.profile.phone||state.user.phone}save();if(supabaseUser)await saveProfileToDb();toast('Profile saved ✓');go('profile',false)}
+function shopPage(){shopLogoDraft=state.shop.logoImage||'';shopCoverDraft=state.shop.coverImage||'';return pageHead('My Shop','Manage how your store appears to customers',`<button class="primary" style="width:auto;padding:11px 16px" onclick="saveShop()">Save Shop</button>`)+`<div class="profile-hero"><div class="cover-photo ${shopCoverDraft?'':'empty'}" style="${shopCoverDraft?`background-image:url('${shopCoverDraft}')`:''}"></div><div class="profile-info"><div class="profile-brand"><div class="profile-avatar ${shopLogoDraft?'':'empty'}">${shopLogoDraft?`<img src="${shopLogoDraft}" style="width:100%;height:100%;object-fit:cover">`:'SB'}</div><div class="profile-brand-text"><h2>${esc(state.shop.name)}</h2><p class="muted">${esc(state.shop.category)}</p></div></div></div></div><div class="section"><div class="form"><label>Shop Cover Picture</label><input type="file" accept="image/*" onchange="readImage(this.files[0],x=>{state.shop.coverImage=x;save();go('shop',false)})"><label>Shop Profile Picture / Logo</label><input type="file" accept="image/*" onchange="readImage(this.files[0],x=>{state.shop.logoImage=x;save();go('shop',false)})"><label>Shop Name</label><input id="shopName" value="${esc(state.shop.name)}"><label>Shop Phone</label><input id="shopPhone" value="${esc(state.shop.phone)}"><label>Category</label><input id="shopCat" value="${esc(state.shop.category)}"><label>Shop Address</label><textarea id="shopAddress">${esc(state.shop.address)}</textarea><label>Shop Description</label><textarea id="shopDesc">${esc(state.shop.description)}</textarea><div class="shop-status"><span class="status-dot ${state.shopOpen?'':'closed'}"></span><b>${state.shopOpen?'Shop is Open':'Shop is Temporarily Closed'}</b><button type="button" class="outline" style="width:auto;margin-left:auto" onclick="toggleShopOpen()">${state.shopOpen?'Close Shop':'Open Shop'}</button></div></div></div>`}
+async function saveShop(){state.shop.name=document.getElementById('shopName').value.trim()||'My Store';state.shop.phone=document.getElementById('shopPhone').value.trim();state.shop.category=document.getElementById('shopCat').value.trim();state.shop.address=document.getElementById('shopAddress').value.trim();state.shop.description=document.getElementById('shopDesc').value.trim();save();if(supabaseUser)await saveShopToDb();updateShopHeader();toast('Shop profile saved ✓');go('shop',false)}
+function toggleShopOpen(){state.shopOpen=!state.shopOpen;save();updateShopHeader();toast(state.shopOpen?'Shop is now Open ✓':'Shop is now Closed');go(state.page,false)}
+function settingsPage(){return pageHead('Settings','Control your seller app preferences')+`<div class="section"><div class="setting-row"><div><b>🔔 Notifications</b><div class="muted">General seller alerts</div></div><button class="switch ${state.settings.notifications?'on':''}" onclick="toggleSetting('notifications')"><i></i></button></div><div class="setting-row"><div><b>📦 Order Updates</b><div class="muted">New and status-change alerts</div></div><button class="switch ${state.settings.orderUpdates?'on':''}" onclick="toggleSetting('orderUpdates')"><i></i></button></div><div class="setting-row"><div><b>💬 Chat Notifications</b><div class="muted">Customer message alerts</div></div><button class="switch ${state.settings.chatNotifications?'on':''}" onclick="toggleSetting('chatNotifications')"><i></i></button></div><div class="setting-row"><div><b>🌐 Language</b><div class="muted">Current: ${state.settings.language}</div></div><select onchange="setLanguage(this.value)" style="padding:8px;border:1px solid var(--line);border-radius:10px"><option ${state.settings.language==='English'?'selected':''}>English</option><option ${state.settings.language==='Urdu'?'selected':''}>Urdu</option></select></div></div><div class="section"><h3>Account</h3><button class="outline" onclick="go('profile')" style="margin-bottom:10px;text-align:left">👤 My Profile</button><button class="outline" onclick="go('shop')" style="margin-bottom:10px;text-align:left">🏪 My Shop</button><div class="setting-row"><span>Seller: <b>${esc(state.user?.name||'')}</b></span><button class="outline" style="width:auto" onclick="logout()">Logout</button></div></div><div class="section"><h3>About</h3><p class="muted">Sukkur Bazar Seller App · Professional local marketplace seller tools.</p></div>`}
+function toggleSetting(k){state.settings[k]=!state.settings[k];save();go('settings',false);toast('Setting updated ✓')}
+function setLanguage(v){state.settings.language=v;save();toast(v==='Urdu'?'زبان محفوظ ہوگئی ✓':'Language saved ✓');go('settings',false)}
+function openNotifications(){modal('Notifications',state.notifications.map((n,i)=>`<div class="order-card" style="${n.read?'opacity:.65':''}"><b>${esc(n.title)}</b><p class="muted">${esc(n.text)}</p><small>${esc(n.time)}</small></div>`).join('')||'<div class="empty">No notifications.</div>');state.notifications.forEach(n=>n.read=true);save()}
+function openMenu(){document.getElementById('drawerBody').innerHTML=`<div class="seller-card"><b>${esc(state.shop.name)}</b><div class="seller-meta">${esc(state.shop.phone)}</div></div>${['dashboard','products','orders','inventory','earnings','delivery','messages','reviews','profile','shop','settings'].map(p=>`<button class="outline" style="margin-bottom:7px;text-align:left" onclick="closeDrawer();go('${p}')">${({dashboard:'🏠 Dashboard',products:'📦 Products',orders:'🛒 Orders',inventory:'📊 Inventory',earnings:'💰 Earnings',delivery:'🚚 Delivery',messages:'💬 Customer Chat',reviews:'⭐ Reviews',profile:'👤 My Profile',shop:'🏪 My Shop',settings:'⚙️ Settings'})[p]}</button>`).join('')}`;document.getElementById('drawer').style.display='block'}
+function closeDrawer(){document.getElementById('drawer').style.display='none'}
+function openMessages(){go('messages')}
+function globalSearch(q){q=q.trim();if(!q)return;if(q.length<2)return;const foundP=state.products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));const foundO=state.orders.filter(o=>o.id.toLowerCase().includes(q.toLowerCase())||o.customer.toLowerCase().includes(q.toLowerCase()));if(foundP.length||foundO.length){modal('Search Results',`${foundP.length?'<h3>Products</h3>'+foundP.map(p=>`<div class="order-line"><span>📦 ${esc(p.name)}</span><b>${money(p.price)}</b></div>`).join(''):''}${foundO.length?'<h3 style="margin-top:15px">Orders</h3>'+foundO.map(o=>`<div class="order-line"><span>${esc(o.id)} · ${esc(o.customer)}</span><button class="outline" style="width:auto;padding:6px 9px" onclick="closeModal();openOrder('${o.id}')">View</button></div>`).join(''):''}`)}}
+function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target.classList.contains('modal-back'))closeModal()"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="close" onclick="closeModal()">×</button></div><div class="modal-body">${body}</div></div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+function logout(){modal('Logout?',`<p style="margin:0 0 18px;color:var(--muted)">Are you sure you want to logout from your seller account?</p><div style="display:flex;gap:10px"><button class="outline" onclick="closeModal()">Cancel</button><button class="primary" onclick="confirmLogout()">Logout</button></div>`)}
+async function confirmLogout(){closeModal();if(supabaseUser)await sb.auth.signOut();else{state.user=null;save();document.getElementById('root').innerHTML='';document.getElementById('auth').style.display='flex';renderAuth();toast('Logged out successfully ✓')}}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}})
+start();
+</script>
+</body>
+</html>
