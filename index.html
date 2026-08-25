@@ -318,33 +318,77 @@ function openProduct(id=null){const p=id?state.products.find(x=>String(x.id)===S
 function addProductImages(files){[...files].forEach(f=>{if(!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=e=>{f.__previewSrc=e.target.result;productImageFiles.push(f);productImageDraft.push(e.target.result);renderProductImagePreview()};r.readAsDataURL(f)})}
 function renderProductImagePreview(){const e=document.getElementById('productImagePreview');if(!e)return;e.innerHTML=productImageDraft.map((src,i)=>`<div class="img-preview ${i===0?'main':''}"><img src="${src}"><button type="button" onclick="removeProductImage(${i})">×</button>${i===0?'<div class="main-tag">MAIN PHOTO</div>':''}</div>`).join('')||'<div class="muted">No photos selected yet.</div>'}
 function removeProductImage(i){const src=productImageDraft[i];productImageDraft.splice(i,1);const fileIndex=productImageFiles.findIndex(f=>f.__previewSrc===src);if(fileIndex>=0)productImageFiles.splice(fileIndex,1);renderProductImagePreview()}
-async function uploadProductImages(productId){if(!supabaseUser||!productId||!productImageFiles.length)return [];const urls=[];for(const file of productImageFiles){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=`${supabaseUser.id}/${productId}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;const {error}=await sb.storage.from('product-images').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(error){console.error('Product image upload failed',error);throw new Error('Product image upload failed: '+error.message)}const {data}=sb.storage.from('product-images').getPublicUrl(path);if(data?.publicUrl)urls.push(data.publicUrl)}return urls}
+function compressProductImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Could not read image'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Could not process image'));
+      img.onload=()=>{
+        const max=1600, scale=Math.min(1,max/Math.max(img.width,img.height));
+        const w=Math.max(1,Math.round(img.width*scale)), h=Math.max(1,Math.round(img.height*scale));
+        const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
+        const ctx=canvas.getContext('2d',{alpha:false}); ctx.drawImage(img,0,0,w,h);
+        canvas.toBlob(blob=>{
+          if(!blob)return reject(new Error('Image compression failed'));
+          resolve(new File([blob],(file.name||'image').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg',lastModified:Date.now()}));
+        },'image/jpeg',0.82);
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadOneProductImage(file,productId,index){
+  const optimized=await compressProductImage(file);
+  const path=`${supabaseUser.id}/${productId}/${Date.now()}_${index}_${Math.random().toString(36).slice(2,8)}.jpg`;
+  const result=await Promise.race([
+    sb.storage.from('product-images').upload(path,optimized,{contentType:'image/jpeg',cacheControl:'3600',upsert:false}),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Image upload timed out. Please try a smaller photo.')),20000))
+  ]);
+  if(result.error)throw new Error('Product image upload failed: '+result.error.message);
+  const {data}=sb.storage.from('product-images').getPublicUrl(path);
+  if(!data?.publicUrl)throw new Error('Could not create product image URL');
+  return data.publicUrl;
+}
+async function uploadProductImages(productId){
+  if(!supabaseUser||!productId||!productImageFiles.length)return [];
+  return (await Promise.all(productImageFiles.map((f,i)=>uploadOneProductImage(f,productId,i)))).filter(Boolean);
+}
 async function categoryIdByName(name){const {data}=await sb.from('categories').select('id').eq('name',name).maybeSingle();return data?.id||null}
 async function saveProduct(e,id){
- e.preventDefault();
- if(!supabaseUser)return toast('Please login first',true);
- const existing=id?state.products.find(x=>String(x.id)===String(id)):null;
- if(id&&!existing)return toast('Product not found',true);
- const p={id:id||null,name:document.getElementById('pName').value.trim(),category:document.getElementById('pCat').value,price:Number(document.getElementById('pPrice').value),oldPrice:Number(document.getElementById('pOld').value)||0,stock:Number(document.getElementById('pStock').value),emoji:'📦',images:[...productImageDraft],sku:document.getElementById('pSku').value.trim(),desc:document.getElementById('pDesc').value.trim(),status:document.getElementById('pStatus').value,sold:existing?.sold||0};
- if(p.stock===0)p.status='Out of Stock';
- if(!state.shop.id){await saveShopToDb();if(!state.shop.id)return toast('Could not create shop',true)}
- const category_id=await categoryIdByName(p.category);
- let imageUrls=p.images.filter(x=>typeof x==='string'&&/^https?:\/\//i.test(x));
- const payloadBase={shop_id:state.shop.id,seller_id:supabaseUser.id,category_id,name:p.name,description:p.desc,sku:p.sku||null,price:p.price,old_price:p.oldPrice||null,stock:p.stock,sold:p.sold,status:p.status==='Draft'?'Inactive':(p.status==='Out of Stock'?'Inactive':'Active'),emoji:p.emoji};
- let error,data;
- if(id){const r=await sb.from('products').update(payloadBase).eq('id',id).eq('seller_id',supabaseUser.id).select().single();error=r.error;data=r.data||{id};}
- else {const r=await sb.from('products').insert(payloadBase).select().single();error=r.error;data=r.data}
- if(error)return toast(error.message,true);
- const productId=data?.id||id;
- let uploaded=[];
- try{uploaded=await uploadProductImages(productId)}catch(err){if(!id)await sb.from('products').delete().eq('id',productId).eq('seller_id',supabaseUser.id);return toast(err.message,true)}
- imageUrls=[...imageUrls,...uploaded];
- const main_image_url=imageUrls[0]||null;
- const imageUpdate=await sb.from('products').update({main_image_url}).eq('id',productId).eq('seller_id',supabaseUser.id);
- if(imageUpdate.error)return toast(imageUpdate.error.message,true);
- const saved={...p,id:productId,images:imageUrls};
- if(id)state.products=state.products.map(x=>String(x.id)===String(id)?saved:x);else state.products.unshift(saved);
- save();closeModal();go('products');toast(id?'Product updated ✓':'Product added ✓');
+  e.preventDefault();
+  if(!supabaseUser)return toast('Please login first',true);
+  const existing=id?state.products.find(x=>String(x.id)===String(id)):null;
+  if(id&&!existing)return toast('Product not found',true);
+  const btn=e.submitter; if(btn){btn.disabled=true;btn.textContent=id?'Saving...':'Adding...';}
+  try{
+    const p={id:id||null,name:document.getElementById('pName').value.trim(),category:document.getElementById('pCat').value,price:Number(document.getElementById('pPrice').value),oldPrice:Number(document.getElementById('pOld').value)||0,stock:Number(document.getElementById('pStock').value),emoji:'📦',images:[...productImageDraft],sku:document.getElementById('pSku').value.trim(),desc:document.getElementById('pDesc').value.trim(),status:document.getElementById('pStatus').value,sold:existing?.sold||0};
+    if(p.stock===0)p.status='Out of Stock';
+    if(!state.shop.id){await saveShopToDb();if(!state.shop.id)throw new Error('Could not create shop');}
+    const category_id=await categoryIdByName(p.category);
+    const payloadBase={shop_id:state.shop.id,seller_id:supabaseUser.id,category_id,name:p.name,description:p.desc,sku:p.sku||null,price:p.price,old_price:p.oldPrice||null,stock:p.stock,sold:p.sold,status:p.status==='Draft'?'Inactive':(p.status==='Out of Stock'?'Inactive':'Active'),emoji:p.emoji};
+    let error,data;
+    if(id){const r=await sb.from('products').update(payloadBase).eq('id',id).eq('seller_id',supabaseUser.id).select().single();error=r.error;data=r.data||{id};}
+    else {const r=await sb.from('products').insert(payloadBase).select().single();error=r.error;data=r.data;}
+    if(error)throw new Error(error.message);
+    const productId=data?.id||id;
+    const existingUrls=(p.images||[]).filter(x=>typeof x==='string'&&/^https?:\/\//i.test(x));
+    const uploaded=await uploadProductImages(productId);
+    const imageUrls=[...existingUrls,...uploaded];
+    const imageUpdate=await sb.from('products').update({main_image_url:imageUrls[0]||null}).eq('id',productId).eq('seller_id',supabaseUser.id);
+    if(imageUpdate.error)throw new Error(imageUpdate.error.message);
+    if(uploaded.length){
+      const rows=uploaded.map((url,i)=>({product_id:productId,image_url:url,sort_order:existingUrls.length+i}));
+      const {error:imageError}=await sb.from('product_images').insert(rows);
+      if(imageError)console.warn('product_images insert failed:',imageError);
+    }
+    const saved={...p,id:productId,images:imageUrls};
+    if(id)state.products=state.products.map(x=>String(x.id)===String(id)?saved:x);else state.products.unshift(saved);
+    save();closeModal();go('products');toast(id?'Product updated ✓':'Product added with image ✓');
+  }catch(err){console.error('Save product failed:',err);toast(err?.message||'Product could not be saved',true);}
+  finally{if(btn){btn.disabled=false;btn.textContent=id?'Save Changes':'Add Product';}}
 }
 async function deleteProduct(id){const productId=String(id);if(!confirm('Delete this product?'))return;if(supabaseUser){const {error}=await sb.from('products').delete().eq('id',productId).eq('seller_id',supabaseUser.id);if(error)return toast(error.message,true)}state.products=state.products.filter(p=>String(p.id)!==productId);save();go('products');toast('Product deleted ✓')}
 function ordersPage(){return pageHead('Orders','Manage incoming customer orders')+`<div class="section"><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="outline" onclick="go('orders')">All (${state.orders.length})</button><button class="outline" onclick="showOrderStatus('New')">New (${state.orders.filter(o=>o.status==='New').length})</button><button class="outline" onclick="showOrderStatus('Processing')">Processing</button><button class="outline" onclick="showOrderStatus('Delivered')">Delivered</button></div><div id="ordersList">${state.orders.map(orderRow).join('')||'<div class="empty">No orders yet.</div>'}</div></div>`}
