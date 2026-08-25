@@ -158,7 +158,20 @@ async function googleAuth(){
  if(error)toast(error.message,true);
 }
 async function handleSignedIn(u){
- applyAuthUser(u);load();applyAuthUser(u);await loadSellerData();document.getElementById('auth').style.display='none';showApp();toast('Welcome to Sukkur Bazar Seller ✓');
+ applyAuthUser(u);saveLocalOnly();
+ // Never keep the splash screen waiting for database queries.
+ document.getElementById('splash').style.display='none';
+ document.getElementById('auth').style.display='none';
+ showApp();
+ toast('Welcome to Sukkur Bazar Seller ✓');
+ // Sync shop/products in the background. A slow/blocked Supabase request
+ // must not prevent the seller dashboard from opening.
+ try{
+   await Promise.race([
+     loadSellerData(),
+     new Promise(resolve=>setTimeout(resolve,8000))
+   ]);
+ }catch(e){console.error('Background seller sync failed:',e)}
 }
 
 const defaultProducts=[
@@ -196,17 +209,90 @@ async function submitAuth(e){
  if(state.auth==='signup') await signUpWithEmail();
  else await signInWithEmail();
 }
+let authHandling = false;
+let authListenerReady = false;
+
+async function handleSignedIn(u){
+  if(!u || authHandling) return;
+  authHandling = true;
+  try{
+    applyAuthUser(u);
+    saveLocalOnly();
+
+    document.getElementById('splash').style.display='none';
+    document.getElementById('auth').style.display='none';
+    document.getElementById('app').style.display='block';
+
+    // Open the seller dashboard immediately. Database sync must never
+    // decide whether the authenticated UI is shown.
+    showApp();
+
+    // Sync seller data in the background.
+    try{
+      await Promise.race([
+        loadSellerData(),
+        new Promise(resolve=>setTimeout(resolve,8000))
+      ]);
+      updateShopHeader();
+      if(state.page==='dashboard') go('dashboard',false);
+    }catch(e){
+      console.error('Background seller sync failed:',e);
+    }
+  }finally{
+    authHandling = false;
+  }
+}
+
 async function start(){
- load();renderAuth();
- const {data:{session}}=await sb.auth.getSession();
- if(session?.user){await handleSignedIn(session.user);document.getElementById('splash').style.display='none';return;}
- sb.auth.onAuthStateChange(async(event,session)=>{
-   if(session?.user && (event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED')){
-     setTimeout(()=>handleSignedIn(session.user),0);
-   }
-   if(event==='SIGNED_OUT'){supabaseUser=null;state.user=null;saveLocalOnly();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';renderAuth();}
- });
- setTimeout(()=>{document.getElementById('splash').style.display='none';document.getElementById('auth').style.display='flex'},1800);
+  load();
+  renderAuth();
+
+  // First restore the existing Supabase session. Do this before showing
+  // the login screen so an already-authenticated Google user is not
+  // briefly sent back to login.
+  try{
+    const {data,error}=await sb.auth.getSession();
+    if(error) console.warn('Initial Supabase session check failed:',error);
+
+    if(data?.session?.user){
+      await handleSignedIn(data.session.user);
+      return;
+    }
+  }catch(e){
+    console.warn('Initial Supabase session check failed:',e);
+  }
+
+  // Listen for the OAuth callback / future login only once.
+  if(!authListenerReady){
+    authListenerReady=true;
+    sb.auth.onAuthStateChange((event,session)=>{
+      if(session?.user && (event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED')){
+        // Defer so Supabase can finish its internal session update.
+        setTimeout(()=>handleSignedIn(session.user),0);
+      }
+
+      if(event==='SIGNED_OUT'){
+        authHandling=false;
+        supabaseUser=null;
+        state.user=null;
+        saveLocalOnly();
+        document.getElementById('splash').style.display='none';
+        document.getElementById('app').style.display='none';
+        document.getElementById('auth').style.display='flex';
+        renderAuth();
+      }
+    });
+  }
+
+  // No session: show login after the short splash.
+  setTimeout(()=>{
+    if(!supabaseUser && !authHandling){
+      document.getElementById('splash').style.display='none';
+      document.getElementById('app').style.display='none';
+      document.getElementById('auth').style.display='flex';
+      renderAuth();
+    }
+  },1200);
 }
 function showApp(){document.getElementById('app').style.display='block';updateShopHeader();go(state.page||'dashboard',false)}
 function updateShopHeader(){document.getElementById('sideShop').textContent=state.shop.name;document.getElementById('sidePhone').textContent=state.shop.phone;const z=document.getElementById('sideStatus');if(z)z.textContent=state.shopOpen?'🟢 Shop Open':'🔴 Shop Closed'}
